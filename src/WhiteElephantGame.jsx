@@ -1,26 +1,35 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Gift, Snowflake, TreePine, Heart, Sparkles, CandyCane, Star, User, Lock } from 'lucide-react';
 import Card from './components/card';
 import { Alert, AlertDescription } from './components/alert';
 import { basePlayers, giftsData, totalGifts } from './config/gameData';
 // import gift1 from './images/gift1.jpg';
 
-const WhiteElephantGame = () => {
-  // Randomize player order on initial load
-  const [players] = useState(() => {
-    return [...basePlayers].sort(() => Math.random() - 0.5);
-  });
+const STORAGE_KEY = 'white-elephant-game-v1';
+const shufflePlayers = () => [...basePlayers].sort(() => Math.random() - 0.5);
 
-  const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
-  const [unwrappedGifts, setUnwrappedGifts] = useState([]);
+const loadGame = () => {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return { game: saved ? JSON.parse(saved) : null, storageError: false };
+  } catch (error) {
+    return { game: null, storageError: true };
+  }
+};
+
+const WhiteElephantGame = () => {
+  const [saved] = useState(loadGame);
+  const [storageError, setStorageError] = useState(saved.storageError);
+  const [players, setPlayers] = useState(() => saved.game?.players || shufflePlayers());
+  const [currentPlayerIndex, setCurrentPlayerIndex] = useState(() => saved.game?.currentPlayerIndex ?? 0);
   const [selectedGift, setSelectedGift] = useState(null);
-  const [stolenPlayer, setStolenPlayer] = useState(null);
-  const [gameEnded, setGameEnded] = useState(false);
-  const [stealCounts, setStealCounts] = useState({});
-  const [justStolen, setJustStolen] = useState(null);
-  const [showSummary, setShowSummary] = useState(false);
-  const [finalPick, setFinalPick] = useState(false); // Tracks if it's the final pick phase
-  const firstPlayer = players[0]; // Save the first player before shuffling
+  const [stolenPlayer, setStolenPlayer] = useState(() => saved.game?.stolenPlayer ?? null);
+  const [gameEnded, setGameEnded] = useState(() => saved.game?.gameEnded ?? false);
+  const [stealCounts, setStealCounts] = useState(() => saved.game?.stealCounts || {});
+  const [justStolen, setJustStolen] = useState(() => saved.game?.justStolen ?? null);
+  const [showSummary, setShowSummary] = useState(() => saved.game?.gameEnded ?? false);
+  const [finalPick, setFinalPick] = useState(() => saved.game?.finalPick ?? false);
+  const firstPlayer = players[0];
   
  // Function to dynamically import all images from the `/images` folder
   const importAllImages = (requireContext) => {
@@ -47,6 +56,54 @@ const WhiteElephantGame = () => {
       ownedBy: null,
     };
   });
+
+  const [unwrappedGifts, setUnwrappedGifts] = useState(() =>
+    (saved.game?.unwrappedGifts || []).map(({ id, ownedBy }) => ({
+      ...gifts.find(gift => gift.id === id), ownedBy,
+    }))
+  );
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        players, currentPlayerIndex,
+        unwrappedGifts: unwrappedGifts.map(({ id, ownedBy }) => ({ id, ownedBy })),
+        stolenPlayer, gameEnded, stealCounts, justStolen, finalPick,
+      }));
+      setStorageError(false);
+    } catch (error) {
+      setStorageError(true);
+    }
+  }, [players, currentPlayerIndex, unwrappedGifts, stolenPlayer, gameEnded, stealCounts, justStolen, finalPick]);
+
+  const resetGame = () => {
+    if (!window.confirm('Reset the game? All current progress and results will be lost.')) return;
+    setPlayers(shufflePlayers());
+    setCurrentPlayerIndex(0);
+    setUnwrappedGifts([]);
+    setSelectedGift(null);
+    setStolenPlayer(null);
+    setGameEnded(false);
+    setStealCounts({});
+    setJustStolen(null);
+    setShowSummary(false);
+    setFinalPick(false);
+    setZoomedGiftId(null);
+  };
+
+  const resetButton = (
+    <div className="mt-8 flex justify-center">
+      <button type="button" onClick={resetGame} className="rounded-full border border-rose-800 px-5 py-2 text-rose-800 hover:bg-rose-50">
+        Reset Game
+      </button>
+    </div>
+  );
+
+  const storageWarning = storageError && (
+    <p role="alert" className="mb-4 rounded-xl bg-amber-100 p-3 text-amber-900">
+      This browser could not save game progress. Keep this page open or enable browser storage.
+    </p>
+  );
 
   const currentPlayer = stolenPlayer || players[currentPlayerIndex];
   
@@ -81,8 +138,7 @@ const WhiteElephantGame = () => {
       content = "Name,Gift,Link\n";
       content += summaryData
         .map(({ name, gift, link }) => {
-          // Escape commas and quotes in values
-          return `"${name}","${gift}","${link}"`;
+          return [name, gift, link].map(value => `"${value.replace(/"/g, '""')}"`).join(',');
         })
         .join("\n");
       fileName = "white_elephant_summary.csv";
@@ -228,6 +284,7 @@ const WhiteElephantGame = () => {
   if (showSummary) {
     return (
       <div className="p-4">
+        {storageWarning}
         <h2 className="text-2xl text-center font-bold mb-4">White Elephant Gift Summary</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {players
@@ -290,6 +347,7 @@ const WhiteElephantGame = () => {
         >
           Back to Game
         </button>
+        {resetButton}
       </div>
     );
   }
@@ -341,6 +399,7 @@ const WhiteElephantGame = () => {
 
   return (
     <div className="min-h-screen bg-[#f8f1f5] p-4">
+      {storageWarning}
       <div className="mb-6">
         <div className="relative flex flex-col items-center text-center gap-3 mb-6 overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 via-white to-sky-50 px-5 py-6 shadow-lg">
           <div className="pointer-events-none absolute -top-2 left-4 text-rose-200/90">
@@ -543,6 +602,7 @@ const WhiteElephantGame = () => {
     );
   })}
       </div>
+      {resetButton}
     </div>
   );
 };
