@@ -1,14 +1,32 @@
 {
   "files": {
-    "main.css": "/white-elephant-game/static/css/main.8c2c53c0.css",
-    "main.js": "/white-elephant-game/static/js/main.9a4541bd.js",
+    "main.css": "/white-elephant-game/static/css/main.d839ac95.css",
+    "main.js": "/white-elephant-game/static/js/main.9e61ab3e.js",
+    "static/media/11-B00BWX03D8.jpg": "/white-elephant-game/static/media/11-B00BWX03D8.e3241ff316ca99b309fc.jpg",
+    "static/media/05-B0BRKPVZB4.jpg": "/white-elephant-game/static/media/05-B0BRKPVZB4.37f822b2c8c23fc0b9d8.jpg",
+    "static/media/12-B0D7J26JYC.jpg": "/white-elephant-game/static/media/12-B0D7J26JYC.3b033490cb8d92bfe66e.jpg",
+    "static/media/10-1452179611.jpg": "/white-elephant-game/static/media/10-1452179611.5829941079d5f6f5e0ef.jpg",
+    "static/media/17-B0B5Z74Z5Z.jpg": "/white-elephant-game/static/media/17-B0B5Z74Z5Z.5a597a67bd2bc817d068.jpg",
+    "static/media/13-B09YXSNCTM.jpg": "/white-elephant-game/static/media/13-B09YXSNCTM.01847e029c9545d0750f.jpg",
+    "static/media/01-B0G2TCP2QL.jpg": "/white-elephant-game/static/media/01-B0G2TCP2QL.3100a9fdd8a01d4939ab.jpg",
+    "static/media/09-B08L9NTK98.jpg": "/white-elephant-game/static/media/09-B08L9NTK98.05ee0f4d6fac5319ec4f.jpg",
+    "static/media/02-B0C6V259LG.jpg": "/white-elephant-game/static/media/02-B0C6V259LG.dc15e9b9e8dcd80b0544.jpg",
+    "static/media/06-B0H4HX4Q27.jpg": "/white-elephant-game/static/media/06-B0H4HX4Q27.a54edba882e4a1452e02.jpg",
+    "static/media/07-B0DJ19VGDD.jpg": "/white-elephant-game/static/media/07-B0DJ19VGDD.984fa70982ca0d2b4376.jpg",
+    "static/media/08-B0DCFMYLYD.jpg": "/white-elephant-game/static/media/08-B0DCFMYLYD.fa3869867926bd948a8d.jpg",
+    "static/media/18-B010TQY7A8.jpg": "/white-elephant-game/static/media/18-B010TQY7A8.75c52f2b6926fd09d2e1.jpg",
+    "static/media/04-B0BPLB81LX.jpg": "/white-elephant-game/static/media/04-B0BPLB81LX.200b4134fb45242bf28a.jpg",
+    "static/media/03-B0CH9K8NST.jpg": "/white-elephant-game/static/media/03-B0CH9K8NST.f4e881072f03847599e1.jpg",
+    "static/media/16-B09NVB368H.jpg": "/white-elephant-game/static/media/16-B09NVB368H.cc9e043923c0efae0e4c.jpg",
     "static/media/gift11.jpg": "/white-elephant-game/static/media/gift11.45f565056665f0a1c7b8.jpg",
+    "static/media/19-B0DL4MR9VD.jpg": "/white-elephant-game/static/media/19-B0DL4MR9VD.ec64345ce26f00436840.jpg",
     "static/media/gift25.jpg": "/white-elephant-game/static/media/gift25.5b100a21f9b13c20a52f.jpg",
     "static/media/gift16.jpg": "/white-elephant-game/static/media/gift16.801611bba4472d731a43.jpg",
     "static/media/gift28.jpg": "/white-elephant-game/static/media/gift28.cbeeee58de7507a3bbb4.jpg",
     "static/media/gift22.jpg": "/white-elephant-game/static/media/gift22.3621ac087e72783cc74c.jpg",
     "static/media/gift3.jpg": "/white-elephant-game/static/media/gift3.1527fc2b4c75ae4cae00.jpg",
     "static/media/gift8.jpg": "/white-elephant-game/static/media/gift8.8076f841a4cc304c7d10.jpg",
+    "static/media/15-B0G6G8BMF3.jpg": "/white-elephant-game/static/media/15-B0G6G8BMF3.d39329aee7e8e51842ca.jpg",
     "static/media/gift12.jpg": "/white-elephant-game/static/media/gift12.967ef6f07713792853e6.jpg",
     "static/media/gift18.jpg": "/white-elephant-game/static/media/gift18.a5a17935b55eb9042b40.jpg",
     "static/media/gift13.jpg": "/white-elephant-game/static/media/gift13.0fa6aa7adb6073b71556.jpg",
@@ -38,12 +56,13 @@
     "static/media/gift9.jpg": "/white-elephant-game/static/media/gift9.85fdf0f19b793c77d6fa.jpg",
     "static/media/gift19.jpg": "/white-elephant-game/static/media/gift19.b2619e3a8ac431025dad.jpg",
     "static/media/gift24.jpg": "/white-elephant-game/static/media/gift24.337bd29e8bbdc345e0f4.jpg",
+    "static/media/14-B0CZ7KJQR9.jpg": "/white-elephant-game/static/media/14-B0CZ7KJQR9.e697c65bd6238b7410eb.jpg",
     "index.html": "/white-elephant-game/index.html",
-    "main.8c2c53c0.css.map": "/white-elephant-game/static/css/main.8c2c53c0.css.map",
-    "main.9a4541bd.js.map": "/white-elephant-game/static/js/main.9a4541bd.js.map"
+    "main.d839ac95.css.map": "/white-elephant-game/static/css/main.d839ac95.css.map",
+    "main.9e61ab3e.js.map": "/white-elephant-game/static/js/main.9e61ab3e.js.map"
   },
   "entrypoints": [
-    "static/css/main.8c2c53c0.css",
-    "static/js/main.9a4541bd.js"
+    "static/css/main.d839ac95.css",
+    "static/js/main.9e61ab3e.js"
   ]
 }
